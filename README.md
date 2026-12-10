@@ -1,5 +1,10 @@
 # AGRIMS
 
-Agricultural and Agro-Processing Management System for Frappe and ERPNext.
+Agriculture & Agro-Processing Management System by Aakvatech Limited.
 
-Pre-release project. See [backlog.md](backlog.md) once the foundation branch is merged. Not yet approved for deployment.
+A configuration-driven Frappe application for estate farming, external farmer sourcing, agricultural processing, quality, costing and traceability. ERPNext and Frappe HR integrations are planned, not implemented.
+
+**Status: pre-release scaffold; deployment blocked pending validation.**
+
+- [Product backlog](backlog.md) — single source of truth
+- [Onboarding and release gates](docs/onboarding.md)
