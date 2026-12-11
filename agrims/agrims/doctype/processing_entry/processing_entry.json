@@ -1,0 +1,197 @@
+{
+ "actions": [],
+ "autoname": "AGR-PE-.YYYY.-.#####",
+ "creation": "2026-12-11 12:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "processing_date",
+  "company",
+  "estate",
+  "crop",
+  "crop_year",
+  "column_break_1",
+  "lot",
+  "grade",
+  "from_stage",
+  "to_stage",
+  "section_weights",
+  "input_kg",
+  "output_kg",
+  "column_break_2",
+  "outturn_percent",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "Today",
+   "fieldname": "processing_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Processing Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "estate",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Estate",
+   "options": "Estate"
+  },
+  {
+   "fieldname": "crop",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Crop",
+   "options": "Crop",
+   "reqd": 1
+  },
+  {
+   "description": "Set from the crop's crop year start month.",
+   "fieldname": "crop_year",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Crop Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lot",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Lot",
+   "reqd": 1
+  },
+  {
+   "fieldname": "grade",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Grade"
+  },
+  {
+   "fieldname": "from_stage",
+   "fieldtype": "Link",
+   "label": "From Stage",
+   "options": "Produce Stage",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_stage",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "To Stage",
+   "options": "Produce Stage",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_weights",
+   "fieldtype": "Section Break",
+   "label": "Weights"
+  },
+  {
+   "fieldname": "input_kg",
+   "fieldtype": "Float",
+   "label": "Input Kg",
+   "reqd": 1
+  },
+  {
+   "fieldname": "output_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Output Kg",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outturn_percent",
+   "fieldtype": "Percent",
+   "label": "Outturn %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Processing Entry",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-12 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agrims",
+ "name": "Processing Entry",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Crops Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Crops User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "lot",
+ "track_changes": 1
+}
