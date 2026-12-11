@@ -297,4 +297,7 @@ doc_events = {
 	"Employee": {
 		"validate": "agrims.employee.validate_duplicate_registration",
 	},
+	"Item": {
+		"validate": "agrims.item.validate_agrochemical",
+	},
 }
