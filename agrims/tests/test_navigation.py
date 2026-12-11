@@ -13,7 +13,7 @@ class TestNavigation(IntegrationTestCase):
 			for item in frappe.get_doc("Sidebar", "Agrims").items
 			if item.type == "Section Break"
 		}
-		self.assertEqual(sections, {"Transactions": 0, "Master Data": 1, "Settings": 1})
+		self.assertEqual(sections, {"Transactions": 0, "Reports": 0, "Master Data": 1, "Settings": 1})
 
 	def test_workspace_and_dock_exist(self):
 		self.assertTrue(frappe.db.exists("Workspace", "Agrims"))
