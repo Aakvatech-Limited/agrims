@@ -15,6 +15,7 @@
   "estate",
   "section_workers",
   "workers",
+  "client_id",
   "amended_from"
  ],
  "fields": [
@@ -77,6 +78,16 @@
    "reqd": 1
   },
   {
+   "description": "Set by the offline capture page so a resent change is not saved twice.",
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Client ID",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
@@ -89,7 +100,7 @@
  "is_submittable": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-11 12:00:00.000000",
+ "modified": "2026-12-11 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Crew Attendance",
