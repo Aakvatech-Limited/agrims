@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "autoname": "field:crop_name",
+ "creation": "2026-12-11 12:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "crop_name",
+  "harvest_uom",
+  "kg_per_harvest_uom",
+  "column_break_1",
+  "immature_period_months",
+  "disabled",
+  "section_description",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "crop_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Crop Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Debe",
+   "description": "Unit that pickers are counted in, for example Debe, Bucket or Kg.",
+   "fieldname": "harvest_uom",
+   "fieldtype": "Link",
+   "label": "Harvest UOM",
+   "options": "UOM"
+  },
+  {
+   "description": "Average weight of one harvest unit, used to convert counts to kg.",
+   "fieldname": "kg_per_harvest_uom",
+   "fieldtype": "Float",
+   "label": "Kg per Harvest UOM",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Months from planting until a block of this crop is mature.",
+   "fieldname": "immature_period_months",
+   "fieldtype": "Int",
+   "label": "Immature Period Months",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "section_description",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-11 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agrims",
+ "name": "Crop",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Crops Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Crops User",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
