@@ -28,3 +28,23 @@ def make_block(block_code: str = "TB-01", crop: str | None = None, **values) -> 
 		return frappe.get_doc("Block", block_code)
 	block = {"doctype": "Block", "block_code": block_code, "field": "TF-01", "crop": crop or make_crop()}
 	return frappe.get_doc({**block, **values}).insert()
+
+
+def make_employee(first_name: str) -> str:
+	"""Return a new Casual employee with a unique last name."""
+	return (
+		frappe.get_doc(
+			{
+				"doctype": "Employee",
+				"first_name": first_name,
+				"last_name": frappe.generate_hash(length=8),
+				"gender": "Male",
+				"date_of_birth": "1992-02-02",
+				"date_of_joining": "2026-01-01",
+				"company": COMPANY,
+				"employment_type": "Casual",
+			}
+		)
+		.insert()
+		.name
+	)
