@@ -1,0 +1,18 @@
+[
+ {
+  "dt": "Item",
+  "fieldname": "is_agrochemical",
+  "fieldtype": "Check",
+  "label": "Is Agrochemical",
+  "insert_after": "is_stock_item",
+  "description": "Needs batch numbers and expiry dates."
+ },
+ {
+  "dt": "Item",
+  "fieldname": "is_fuel",
+  "fieldtype": "Check",
+  "label": "Is Fuel",
+  "insert_after": "is_agrochemical",
+  "description": "Can be issued on a Fuel Issue."
+ }
+]
