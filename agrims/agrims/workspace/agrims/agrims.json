@@ -85,7 +85,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Reports",
-   "link_count": 2,
+   "link_count": 4,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -106,6 +106,26 @@
    "label": "Crew Attendance Exceptions",
    "link_count": 0,
    "link_to": "Crew Attendance Exceptions",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Weekly Harvest Report",
+   "link_count": 0,
+   "link_to": "Weekly Harvest Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Harvest UOM Reconciliation",
+   "link_count": 0,
+   "link_to": "Harvest UOM Reconciliation",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -229,7 +249,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-11 19:00:00.000000",
+ "modified": "2026-12-11 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Agrims",
