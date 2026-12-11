@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 12:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "quantity",
+  "ticket_quantity",
+  "tally_marker",
+  "kg"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "description": "Count in the harvest UOM recorded by the clerk.",
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "description": "Count on the worker's ticket, when it differs.",
+   "fieldname": "ticket_quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Ticket Quantity",
+   "non_negative": 1
+  },
+  {
+   "description": "For example the noma colour.",
+   "fieldname": "tally_marker",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tally Marker"
+  },
+  {
+   "fieldname": "kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Kg",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agrims",
+ "name": "Harvest Entry Worker",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}
