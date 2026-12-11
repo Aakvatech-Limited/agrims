@@ -6,7 +6,7 @@ from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import (
 
 from agrims.patches import create_custom_fields, create_property_setters
 
-ROLES = ("Crops Manager", "Crops User")
+ROLES = ("Crops Senior Manager", "Crops Manager", "Crops User")
 HARVEST_UOMS = ("Debe",)
 EMPLOYMENT_TYPES = ("Permanent", "Casual", "Piece-rate")
 ACCOUNTING_DIMENSIONS = ("Estate", "Field", "Block")
@@ -28,6 +28,7 @@ def setup():
 	create_employment_types()
 	create_accounting_dimensions()
 	create_inventory_dimensions()
+	create_field_work_entry_workflow()
 	create_custom_fields.execute()
 	create_property_setters.execute()
 
@@ -79,3 +80,62 @@ def create_inventory_dimensions():
 					"apply_to_all_doctypes": 1,
 				}
 			).insert()
+
+
+def create_field_work_entry_workflow():
+	"""Clerk submits, manager approves or rejects; an amended entry needs the senior manager."""
+	if frappe.db.exists("Workflow", "Field Work Entry Approval"):
+		return
+	for state, style in (
+		("Draft", ""),
+		("Pending Approval", "Warning"),
+		("Approved", "Success"),
+		("Rejected", "Danger"),
+		("Cancelled", "Inverse"),
+	):
+		if not frappe.db.exists("Workflow State", state):
+			frappe.get_doc(
+				{"doctype": "Workflow State", "workflow_state_name": state, "style": style}
+			).insert()
+	for action in ("Submit for Approval", "Approve", "Reject", "Cancel"):
+		if not frappe.db.exists("Workflow Action Master", action):
+			frappe.get_doc({"doctype": "Workflow Action Master", "workflow_action_name": action}).insert()
+	frappe.get_doc(
+		{
+			"doctype": "Workflow",
+			"workflow_name": "Field Work Entry Approval",
+			"document_type": "Field Work Entry",
+			"is_active": 1,
+			"send_email_alert": 0,
+			"states": [
+				{"state": "Draft", "doc_status": "0", "allow_edit": "Crops User"},
+				{"state": "Pending Approval", "doc_status": "0", "allow_edit": "Crops Manager"},
+				{"state": "Rejected", "doc_status": "0", "allow_edit": "Crops User"},
+				{"state": "Approved", "doc_status": "1", "allow_edit": "Crops Manager"},
+				{"state": "Cancelled", "doc_status": "2", "allow_edit": "Crops Manager"},
+			],
+			"transitions": [
+				transition("Draft", "Submit for Approval", "Pending Approval", "Crops User"),
+				transition("Rejected", "Submit for Approval", "Pending Approval", "Crops User"),
+				transition(
+					"Pending Approval", "Approve", "Approved", "Crops Manager", "not doc.amended_from"
+				),
+				transition(
+					"Pending Approval", "Approve", "Approved", "Crops Senior Manager", "doc.amended_from"
+				),
+				transition("Pending Approval", "Reject", "Rejected", "Crops Manager"),
+				transition("Approved", "Cancel", "Cancelled", "Crops Manager"),
+			],
+		}
+	).insert()
+
+
+def transition(state, action, next_state, role, condition=None):
+	return {
+		"state": state,
+		"action": action,
+		"next_state": next_state,
+		"allowed": role,
+		"allow_self_approval": int(action not in ("Approve", "Reject")),
+		"condition": condition,
+	}
