@@ -6,7 +6,7 @@ from frappe.utils import flt
 from agrims.agrims.doctype.block.block import get_immature_blocks
 from agrims.costing import get_expenses
 
-LINE_FIELDS = ("block", "estate", "field", "crop", "account")
+LINE_FIELDS = ("block", "estate", "field", "crop", "field_activity", "account")
 
 
 class ImmatureCostCapitalisation(Document):
@@ -49,7 +49,7 @@ class ImmatureCostCapitalisation(Document):
 	def make_journal_entry(self) -> str:
 		asset_account, accounts = self.asset_account, []
 		for line in self.lines:
-			dimensions = {key: line.get(key) for key in ("estate", "field", "block", "crop")}
+			dimensions = {key: line.get(key) for key in LINE_FIELDS if key != "account"}
 			accounts.append(
 				{**dimensions, "account": asset_account, "debit_in_account_currency": line.amount}
 			)
