@@ -292,4 +292,7 @@ doc_events = {
 	"*": {
 		"validate": "agrims.dimensions.set_estate_and_field_from_block",
 	},
+	"Employee": {
+		"validate": "agrims.employee.validate_duplicate_registration",
+	},
 }
