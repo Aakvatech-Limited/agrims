@@ -16,6 +16,9 @@
   "section_produce",
   "produce_types",
   "section_description",
+  "section_processing",
+  "crop_year_start_month",
+  "produce_stages",
   "description"
  ],
  "fields": [
@@ -75,6 +78,25 @@
    "fieldtype": "Section Break"
   },
   {
+   "fieldname": "section_processing",
+   "fieldtype": "Section Break",
+   "label": "Processing"
+  },
+  {
+   "default": "1",
+   "description": "Month (1-12) the crop year starts. 1 means calendar years.",
+   "fieldname": "crop_year_start_month",
+   "fieldtype": "Int",
+   "label": "Crop Year Start Month"
+  },
+  {
+   "description": "Stages in order, from harvest to final produce, such as Cherry, Parchment, Green.",
+   "fieldname": "produce_stages",
+   "fieldtype": "Table",
+   "label": "Produce Stages",
+   "options": "Crop Produce Stage"
+  },
+  {
    "fieldname": "description",
    "fieldtype": "Small Text",
    "label": "Description"
@@ -82,7 +104,7 @@
  ],
  "istable": 0,
  "links": [],
- "modified": "2026-12-11 19:00:00.000000",
+ "modified": "2026-12-12 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Crop",
