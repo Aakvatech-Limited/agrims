@@ -9,7 +9,7 @@ from agrims.patches import create_custom_fields, create_property_setters
 ROLES = ("Crops Senior Manager", "Crops Manager", "Crops User")
 HARVEST_UOMS = ("Debe",)
 EMPLOYMENT_TYPES = ("Permanent", "Casual", "Piece-rate")
-ACCOUNTING_DIMENSIONS = ("Estate", "Field", "Block", "Field Activity", "Crop")
+ACCOUNTING_DIMENSIONS = ("Estate", "Field", "Block", "Field Activity", "Crop", "Nursery Batch")
 INVENTORY_DIMENSIONS = ("Estate", "Field")
 SALARY_COMPONENTS = {"Piece Rate Pay": "PRP"}
 APPROVAL_DOCTYPES = ("Field Work Entry", "Harvest Entry")
