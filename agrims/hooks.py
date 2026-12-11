@@ -10,6 +10,10 @@ app_license = "mit"
 
 required_apps = ["erpnext", "hrms"]
 
+website_route_rules = [
+	{"from_route": "/field-capture/<path:app_path>", "to_route": "field-capture"},
+]
+
 add_to_apps_screen = [
 	{
 		"name": "agrims",
