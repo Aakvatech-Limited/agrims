@@ -33,6 +33,35 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Field Work Entry",
+   "link_to": "Field Work Entry",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "collapsible": 1,
+   "icon": "chart-column",
+   "indent": 1,
+   "keep_closed": 0,
+   "label": "Reports",
+   "type": "Section Break"
+  },
+  {
+   "child": 1,
+   "label": "Field Work Plan vs Actual",
+   "link_to": "Field Work Plan vs Actual",
+   "link_type": "Report",
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "label": "Crew Attendance Exceptions",
+   "link_to": "Crew Attendance Exceptions",
+   "link_type": "Report",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "database",
    "indent": 1,
@@ -112,7 +141,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-11 16:00:00.000000",
+ "modified": "2026-12-11 17:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
