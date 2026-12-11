@@ -40,6 +40,20 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Pest Scouting",
+   "link_to": "Pest Scouting",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "label": "Input Application Request",
+   "link_to": "Input Application Request",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "chart-column",
    "indent": 1,
@@ -119,6 +133,13 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Pest Disease",
+   "link_to": "Pest Disease",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "settings",
    "indent": 1,
@@ -141,7 +162,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-11 17:00:00.000000",
+ "modified": "2026-12-11 18:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
