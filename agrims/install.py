@@ -11,6 +11,7 @@ HARVEST_UOMS = ("Debe",)
 EMPLOYMENT_TYPES = ("Permanent", "Casual", "Piece-rate")
 ACCOUNTING_DIMENSIONS = ("Estate", "Field", "Block")
 INVENTORY_DIMENSIONS = ("Estate", "Field")
+SALARY_COMPONENTS = {"Piece Rate Pay": "PRP"}
 APPROVAL_DOCTYPES = ("Field Work Entry", "Harvest Entry")
 
 
@@ -27,6 +28,7 @@ def setup():
 	create_roles()
 	create_harvest_uoms()
 	create_employment_types()
+	create_salary_components()
 	create_accounting_dimensions()
 	create_inventory_dimensions()
 	for doctype in APPROVAL_DOCTYPES:
@@ -51,6 +53,19 @@ def create_employment_types():
 	for employment_type in EMPLOYMENT_TYPES:
 		if not frappe.db.exists("Employment Type", employment_type):
 			frappe.get_doc({"doctype": "Employment Type", "employee_type_name": employment_type}).insert()
+
+
+def create_salary_components():
+	for component, abbreviation in SALARY_COMPONENTS.items():
+		if not frappe.db.exists("Salary Component", component):
+			frappe.get_doc(
+				{
+					"doctype": "Salary Component",
+					"salary_component": component,
+					"salary_component_abbr": abbreviation,
+					"type": "Earning",
+				}
+			).insert()
 
 
 def create_accounting_dimensions():
