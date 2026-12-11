@@ -82,6 +82,13 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Fuel Issue",
+   "link_to": "Fuel Issue",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "chart-column",
    "indent": 1,
@@ -128,6 +135,20 @@
    "child": 1,
    "label": "Cost per Kg",
    "link_to": "Cost per Kg",
+   "link_type": "Report",
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "label": "Fuel Consumption",
+   "link_to": "Fuel Consumption",
+   "link_type": "Report",
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "label": "Agrochemical Expiry",
+   "link_to": "Agrochemical Expiry",
    "link_type": "Report",
    "type": "Link"
   },
@@ -232,7 +253,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-12 09:00:00.000000",
+ "modified": "2026-12-12 10:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
