@@ -10,15 +10,18 @@ class Crop(Document):
 	def validate(self):
 		if not 1 <= (self.crop_year_start_month or 1) <= 12:
 			frappe.throw(_("Crop Year Start Month must be between 1 and 12."))
-		stages = self.get_produce_stages()
-		if len(stages) != len(set(stages)):
-			frappe.throw(_("Each produce stage can appear only once."))
+		for stages in (self.get_produce_stages(), self.get_nursery_stages()):
+			if len(stages) != len(set(stages)):
+				frappe.throw(_("Each stage can appear only once."))
 
 	def get_produce_types(self) -> list[str]:
 		return [row.produce_type for row in self.produce_types]
 
 	def get_produce_stages(self) -> list[str]:
 		return [row.produce_stage for row in self.produce_stages]
+
+	def get_nursery_stages(self) -> list[str]:
+		return [row.nursery_stage for row in self.nursery_stages]
 
 	def get_crop_year(self, date) -> str:
 		"""Name of the crop year of a date: 2026, or 2026-2027 when the year starts mid-year."""

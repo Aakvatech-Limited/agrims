@@ -1,0 +1,240 @@
+{
+ "actions": [],
+ "autoname": "AGR-NB-.YYYY.-.####",
+ "creation": "2026-12-11 12:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "estate",
+  "crop",
+  "crop_variety",
+  "start_date",
+  "seeds_sown",
+  "column_break_1",
+  "status",
+  "current_stage",
+  "seedlings_alive",
+  "section_stock",
+  "seedling_item",
+  "nursery_warehouse",
+  "cost_account",
+  "planting_account",
+  "column_break_2",
+  "nursery_cost",
+  "cost_per_seedling",
+  "batch_no",
+  "receipt",
+  "section_stages",
+  "stages"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "estate",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Estate",
+   "options": "Estate"
+  },
+  {
+   "fieldname": "crop",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Crop",
+   "options": "Crop",
+   "reqd": 1
+  },
+  {
+   "fieldname": "crop_variety",
+   "fieldtype": "Link",
+   "label": "Crop Variety",
+   "options": "Crop Variety"
+  },
+  {
+   "default": "Today",
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "seeds_sown",
+   "fieldtype": "Int",
+   "label": "Seeds Sown",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "In Progress",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "In Progress\nRaised\nClosed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_stage",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Current Stage",
+   "options": "Nursery Stage",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seedlings_alive",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Seedlings Alive",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_stock",
+   "fieldtype": "Section Break",
+   "label": "Seedling Stock"
+  },
+  {
+   "description": "Item with batch numbers.",
+   "fieldname": "seedling_item",
+   "fieldtype": "Link",
+   "label": "Seedling Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nursery_warehouse",
+   "fieldtype": "Link",
+   "label": "Nursery Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "description": "Expense account nursery costs are booked to, tagged with this Nursery Batch.",
+   "fieldname": "cost_account",
+   "fieldtype": "Link",
+   "label": "Cost Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "description": "Expense account for seedlings issued to blocks.",
+   "fieldname": "planting_account",
+   "fieldtype": "Link",
+   "label": "Planting Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nursery_cost",
+   "fieldtype": "Currency",
+   "label": "Nursery Cost",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_per_seedling",
+   "fieldtype": "Currency",
+   "label": "Cost Per Seedling",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "no_copy": 1,
+   "options": "Batch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "receipt",
+   "fieldtype": "Link",
+   "label": "Seedling Receipt",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_stages",
+   "fieldtype": "Section Break",
+   "label": "Stages"
+  },
+  {
+   "fieldname": "stages",
+   "fieldtype": "Table",
+   "label": "Stages",
+   "options": "Nursery Batch Stage"
+  }
+ ],
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-12 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agrims",
+ "name": "Nursery Batch",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Crops Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Crops User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
