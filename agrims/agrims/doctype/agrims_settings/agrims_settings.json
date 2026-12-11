@@ -7,7 +7,9 @@
  "engine": "InnoDB",
  "field_order": [
   "section_labour",
-  "employer_contributions"
+  "employer_contributions",
+  "section_cost",
+  "shared_cost_basis"
  ],
  "fields": [
   {
@@ -21,12 +23,25 @@
    "fieldtype": "Table",
    "label": "Employer Contributions",
    "options": "Employer Contribution"
+  },
+  {
+   "fieldname": "section_cost",
+   "fieldtype": "Section Break",
+   "label": "Cost Allocation"
+  },
+  {
+   "default": "Area",
+   "description": "How costs without a crop are shared between crops in Cost per Kg.",
+   "fieldname": "shared_cost_basis",
+   "fieldtype": "Select",
+   "label": "Shared Cost Basis",
+   "options": "Area\nHarvested Kg"
   }
  ],
  "issingle": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-11 23:00:00.000000",
+ "modified": "2026-12-12 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Agrims Settings",
