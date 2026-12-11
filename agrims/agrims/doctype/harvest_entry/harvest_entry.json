@@ -32,6 +32,9 @@
   "section_approval",
   "workflow_state",
   "approved_by",
+  "client_id",
+  "latitude",
+  "longitude",
   "amended_from"
  ],
  "fields": [
@@ -211,6 +214,32 @@
    "read_only": 1
   },
   {
+   "description": "Set by the offline capture page so a resent change is not saved twice.",
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Client ID",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "no_copy": 1,
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "no_copy": 1,
+   "precision": "6",
+   "read_only": 1
+  },
+  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
@@ -223,7 +252,7 @@
  "is_submittable": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-11 19:00:00.000000",
+ "modified": "2026-12-11 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Harvest Entry",
