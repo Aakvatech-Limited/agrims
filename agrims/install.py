@@ -11,6 +11,7 @@ HARVEST_UOMS = ("Debe",)
 EMPLOYMENT_TYPES = ("Permanent", "Casual", "Piece-rate")
 ACCOUNTING_DIMENSIONS = ("Estate", "Field", "Block")
 INVENTORY_DIMENSIONS = ("Estate", "Field")
+APPROVAL_DOCTYPES = ("Field Work Entry", "Harvest Entry")
 
 
 def after_install():
@@ -28,7 +29,8 @@ def setup():
 	create_employment_types()
 	create_accounting_dimensions()
 	create_inventory_dimensions()
-	create_field_work_entry_workflow()
+	for doctype in APPROVAL_DOCTYPES:
+		create_approval_workflow(doctype)
 	create_custom_fields.execute()
 	create_property_setters.execute()
 
@@ -82,9 +84,9 @@ def create_inventory_dimensions():
 			).insert()
 
 
-def create_field_work_entry_workflow():
+def create_approval_workflow(doctype: str):
 	"""Clerk submits, manager approves or rejects; an amended entry needs the senior manager."""
-	if frappe.db.exists("Workflow", "Field Work Entry Approval"):
+	if frappe.db.exists("Workflow", f"{doctype} Approval"):
 		return
 	for state, style in (
 		("Draft", ""),
@@ -103,8 +105,8 @@ def create_field_work_entry_workflow():
 	frappe.get_doc(
 		{
 			"doctype": "Workflow",
-			"workflow_name": "Field Work Entry Approval",
-			"document_type": "Field Work Entry",
+			"workflow_name": f"{doctype} Approval",
+			"document_type": doctype,
 			"is_active": 1,
 			"send_email_alert": 0,
 			"states": [
