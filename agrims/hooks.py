@@ -278,3 +278,18 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
+doctype_list_js = {
+	"Custom Field": "patches/custom_field.js",
+	"Property Setter": "patches/property_setter.js",
+}
+
+after_install = [
+	"agrims.patches.create_custom_fields.execute",
+	"agrims.patches.create_property_setters.execute",
+]
+
+after_migrate = [
+	"agrims.patches.create_custom_fields.execute",
+	"agrims.patches.create_property_setters.execute",
+]
