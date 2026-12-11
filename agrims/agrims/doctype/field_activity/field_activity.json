@@ -14,7 +14,8 @@
   "disabled",
   "description",
   "section_crops",
-  "crops"
+  "crops",
+  "is_planting_activity"
  ],
  "fields": [
   {
@@ -68,11 +69,17 @@
    "fieldtype": "Table",
    "label": "Crops",
    "options": "Field Activity Crop"
+  },
+  {
+   "description": "Lining, holing, manuring, transplanting, shade trees, gap filling and similar.",
+   "fieldname": "is_planting_activity",
+   "fieldtype": "Check",
+   "label": "Is Planting Activity"
   }
  ],
  "istable": 0,
  "links": [],
- "modified": "2026-12-11 12:00:00.000000",
+ "modified": "2026-12-12 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Field Activity",
