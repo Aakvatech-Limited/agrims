@@ -41,6 +41,13 @@
   },
   {
    "child": 1,
+   "label": "Harvest Entry",
+   "link_to": "Harvest Entry",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "child": 1,
    "label": "Pest Scouting",
    "link_to": "Pest Scouting",
    "link_type": "DocType",
@@ -162,7 +169,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-11 18:00:00.000000",
+ "modified": "2026-12-11 19:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
