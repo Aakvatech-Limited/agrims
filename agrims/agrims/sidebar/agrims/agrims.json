@@ -83,6 +83,20 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Weekly Harvest Report",
+   "link_to": "Weekly Harvest Report",
+   "link_type": "Report",
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "label": "Harvest UOM Reconciliation",
+   "link_to": "Harvest UOM Reconciliation",
+   "link_type": "Report",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "database",
    "indent": 1,
@@ -169,7 +183,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-11 19:00:00.000000",
+ "modified": "2026-12-11 20:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
