@@ -10,16 +10,14 @@ app_license = "mit"
 
 required_apps = ["erpnext", "hrms"]
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "agrims",
-# 		"logo": "/assets/agrims/logo.png",
-# 		"title": "Agrims",
-# 		"route": "/agrims",
-# 		"has_permission": "agrims.api.permission.has_app_permission",
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "agrims",
+		"logo": "/assets/agrims/images/agrims.svg",
+		"title": "Agrims",
+		"route": "/desk/agrims",
+	}
+]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
