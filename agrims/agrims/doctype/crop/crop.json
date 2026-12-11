@@ -19,6 +19,8 @@
   "section_processing",
   "crop_year_start_month",
   "produce_stages",
+  "section_nursery",
+  "nursery_stages",
   "description"
  ],
  "fields": [
@@ -97,6 +99,18 @@
    "options": "Crop Produce Stage"
   },
   {
+   "fieldname": "section_nursery",
+   "fieldtype": "Section Break",
+   "label": "Nursery"
+  },
+  {
+   "description": "Nursery stages in order, such as Seed Selection, Bed Preparation, Raising, Grafting, Hardening Off.",
+   "fieldname": "nursery_stages",
+   "fieldtype": "Table",
+   "label": "Nursery Stages",
+   "options": "Crop Nursery Stage"
+  },
+  {
    "fieldname": "description",
    "fieldtype": "Small Text",
    "label": "Description"
@@ -104,7 +118,7 @@
  ],
  "istable": 0,
  "links": [],
- "modified": "2026-12-12 09:00:00.000000",
+ "modified": "2026-12-12 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Crop",
