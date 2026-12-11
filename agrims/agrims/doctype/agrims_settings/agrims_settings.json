@@ -9,7 +9,9 @@
   "section_labour",
   "employer_contributions",
   "section_cost",
-  "shared_cost_basis"
+  "shared_cost_basis",
+  "section_immature",
+  "immature_cost_settings"
  ],
  "fields": [
   {
@@ -36,12 +38,24 @@
    "fieldtype": "Select",
    "label": "Shared Cost Basis",
    "options": "Area\nHarvested Kg"
+  },
+  {
+   "fieldname": "section_immature",
+   "fieldtype": "Section Break",
+   "label": "Immature Blocks"
+  },
+  {
+   "description": "Per company: expense immature block costs, or capitalise them to an asset account.",
+   "fieldname": "immature_cost_settings",
+   "fieldtype": "Table",
+   "label": "Immature Cost Settings",
+   "options": "Immature Cost Setting"
   }
  ],
  "issingle": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-12 09:00:00.000000",
+ "modified": "2026-12-12 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Agrims Settings",

@@ -46,7 +46,7 @@ def make_cocoa_year():
 	"""Cocoa block of 3 ha with 900 direct cost, 300 shared cost and 100 kg harvested in 2028."""
 	make_fiscal_year("2028")
 	make_staged_crop("Test Cocoa", ("Cherry", "Parchment", "Green"), start_month=7)
-	make_block("TB-COCOA", crop="Test Cocoa", area_hectares=3)
+	make_block("TB-COCOA", crop="Test Cocoa", area_hectares=3, status="Mature")
 	harvest = make_harvest(
 		[{"employee": make_employee("Cocoa"), "quantity": 5}],
 		block="TB-COCOA",

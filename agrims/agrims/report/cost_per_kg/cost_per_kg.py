@@ -5,6 +5,7 @@ from frappe import _
 from frappe.query_builder.functions import Sum
 from frappe.utils import flt
 
+from agrims.agrims.doctype.block.block import get_immature_blocks
 from agrims.costing import get_block_areas, get_expenses
 
 
@@ -40,17 +41,20 @@ class CropYearCost:
 
 	@property
 	def total_cost(self) -> float:
+		immature = get_immature_blocks(self.filters.company)
 		direct = get_expenses(
 			self.filters.company,
 			self.from_date,
 			self.to_date,
+			group_by=("block",),
 			crop=self.crop.name,
 			estate=self.filters.estate,
 		)
+		direct_cost = sum(flt(row.cost) for row in direct if row.block not in immature)
 		shared = get_expenses(
 			self.filters.company, self.from_date, self.to_date, crop="", estate=self.filters.estate
 		)
-		return flt(direct[0].cost) + flt(shared[0].cost) * self.shared_cost_ratio
+		return direct_cost + flt(shared[0].cost) * self.shared_cost_ratio
 
 	@property
 	def shared_cost_ratio(self) -> float:
