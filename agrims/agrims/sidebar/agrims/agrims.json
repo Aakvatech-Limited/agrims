@@ -61,6 +61,13 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Work Payment Period",
+   "link_to": "Work Payment Period",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "chart-column",
    "indent": 1,
@@ -183,7 +190,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-11 20:00:00.000000",
+ "modified": "2026-12-11 21:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
