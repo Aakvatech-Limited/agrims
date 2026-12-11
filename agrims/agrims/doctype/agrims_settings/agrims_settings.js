@@ -7,5 +7,8 @@ frappe.ui.form.on("Agrims Settings", {
 				is_group: 0,
 			},
 		}));
+		frm.set_query("asset_account", "immature_cost_settings", (doc, cdt, cdn) => ({
+			filters: { company: locals[cdt][cdn].company, root_type: "Asset", is_group: 0 },
+		}));
 	},
 });
