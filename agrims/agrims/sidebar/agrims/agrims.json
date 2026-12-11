@@ -11,6 +11,13 @@
    "type": "Link"
   },
   {
+   "icon": "chart-pie",
+   "label": "Dashboard",
+   "link_to": "agrims-dashboard",
+   "link_type": "Page",
+   "type": "Link"
+  },
+  {
    "icon": "smartphone",
    "label": "Field Capture",
    "link_type": "URL",
@@ -281,7 +288,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-12 12:00:00.000000",
+ "modified": "2026-12-12 14:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
