@@ -96,6 +96,13 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Immature Cost Capitalisation",
+   "link_to": "Immature Cost Capitalisation",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "chart-column",
    "indent": 1,
@@ -274,7 +281,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-12 11:00:00.000000",
+ "modified": "2026-12-12 12:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
