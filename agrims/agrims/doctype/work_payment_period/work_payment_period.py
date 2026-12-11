@@ -5,9 +5,11 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, getdate
 
+from agrims.agrims.doctype.work_payment_period.labour_cost import LabourCostJournal
 from agrims.agrims.doctype.work_rate.work_rate import get_work_rate
 
 PER_WORKER_RATE_TYPES = ("Daily", "Weekly")
+ALLOCATION_FIELDS = ("estate", "field", "block", "field_activity", "crop")
 
 
 class WorkPaymentPeriod(Document):
@@ -39,9 +41,15 @@ class WorkPaymentPeriod(Document):
 		for row in self.employees:
 			if flt(row.total_amount) > 0:
 				row.db_set("additional_salary", self.make_additional_salary(row))
+		self.db_set("journal_entry", LabourCostJournal(self).make())
 		self.db_set("approved_by", frappe.session.user)
 
 	def on_cancel(self):
+		if self.journal_entry and frappe.db.get_value("Journal Entry", self.journal_entry, "docstatus") == 1:
+			journal = frappe.get_doc("Journal Entry", self.journal_entry)
+			# The journal belongs to this period; cancelling the period may cancel it.
+			journal.flags.ignore_permissions = True
+			journal.cancel()
 		for row in self.employees:
 			if (
 				row.additional_salary
@@ -73,7 +81,9 @@ class WorkPaymentPeriod(Document):
 		"""Fill the employees with approved harvest and field work of the period."""
 		self.check_permission("write")
 		adjustments = {row.employee: (row.adjustment, row.adjustment_reason) for row in self.employees}
-		harvest, work = self.get_harvest_amounts(), self.get_work_amounts()
+		earnings = self.get_harvest_earnings() + self.get_work_earnings()
+		harvest = sum_by_employee(e for e in earnings if e.source == "harvest")
+		work = sum_by_employee(e for e in earnings if e.source == "work")
 		carried = self.get_carried_forward()
 		self.set("employees", [])
 		for employee in sorted(set(harvest) | set(work) | set(carried)):
@@ -89,9 +99,22 @@ class WorkPaymentPeriod(Document):
 					"adjustment_reason": reason,
 				},
 			)
+		self.set_allocations(earnings)
 		self.save()
 
-	def get_harvest_amounts(self) -> dict:
+	def set_allocations(self, earnings: list):
+		totals = defaultdict(float)
+		for earning in earnings:
+			totals[tuple(earning.get(key) for key in ALLOCATION_FIELDS)] += earning.amount
+		self.set(
+			"allocations",
+			[
+				{**dict(zip(ALLOCATION_FIELDS, key, strict=True)), "amount": amount}
+				for key, amount in totals.items()
+			],
+		)
+
+	def get_harvest_earnings(self) -> list:
 		entry = frappe.qb.DocType("Harvest Entry")
 		worker = frappe.qb.DocType("Harvest Entry Worker")
 		rows = self.filter_period(
@@ -101,6 +124,9 @@ class WorkPaymentPeriod(Document):
 			.select(
 				entry.harvest_date.as_("date"),
 				entry.crop,
+				entry.estate,
+				entry.field,
+				entry.block,
 				entry.harvest_uom,
 				worker.employee,
 				worker.quantity,
@@ -109,15 +135,13 @@ class WorkPaymentPeriod(Document):
 			entry,
 			entry.harvest_date,
 		)
-		amounts = defaultdict(float)
 		rate = RateCache(self.company)
 		for row in rows:
-			amounts[row.employee] += flt(row.quantity) * rate.get(
-				row.date, row.crop, harvest_uom=row.harvest_uom
-			)
-		return amounts
+			row.source = "harvest"
+			row.amount = flt(row.quantity) * rate.get(row.date, row.crop, harvest_uom=row.harvest_uom)
+		return rows
 
-	def get_work_amounts(self) -> dict:
+	def get_work_earnings(self) -> list:
 		entry = frappe.qb.DocType("Field Work Entry")
 		worker = frappe.qb.DocType("Field Work Entry Worker")
 		rows = self.filter_period(
@@ -129,6 +153,9 @@ class WorkPaymentPeriod(Document):
 				entry.work_date.as_("date"),
 				entry.crop,
 				entry.field_activity,
+				entry.estate,
+				entry.field,
+				entry.block,
 				entry.quantity.as_("entry_quantity"),
 				worker.employee,
 				worker.quantity,
@@ -139,12 +166,12 @@ class WorkPaymentPeriod(Document):
 		workers_per_entry = defaultdict(int)
 		for row in rows:
 			workers_per_entry[row.name] += 1
-		amounts = defaultdict(float)
 		rate = RateCache(self.company)
 		for row in rows:
 			units = get_work_units(row, workers_per_entry[row.name])
-			amounts[row.employee] += units * rate.get(row.date, row.crop, field_activity=row.field_activity)
-		return amounts
+			row.source = "work"
+			row.amount = units * rate.get(row.date, row.crop, field_activity=row.field_activity)
+		return rows
 
 	def filter_period(self, query, entry, date_field) -> list:
 		query = (
@@ -195,6 +222,13 @@ class WorkPaymentPeriod(Document):
 		salary.insert()
 		salary.submit()
 		return salary.name
+
+
+def sum_by_employee(earnings) -> dict:
+	amounts = defaultdict(float)
+	for earning in earnings:
+		amounts[earning.employee] += earning.amount
+	return amounts
 
 
 def get_work_units(row, worker_count: int) -> float:

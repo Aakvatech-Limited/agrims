@@ -13,6 +13,7 @@ IGNORE_TEST_RECORD_DEPENDENCIES = [
 	"Salary Structure",
 	"Salary Structure Assignment",
 	"Additional Salary",
+	"Journal Entry",
 	"UOM",
 	"User",
 ]
@@ -60,6 +61,35 @@ def assign_salary_structure(employee: str):
 	).insert().submit()
 
 
+def get_expense_account(account_name: str) -> str:
+	existing = frappe.db.get_value("Account", {"account_name": account_name, "company": COMPANY})
+	if existing:
+		return existing
+	parent = frappe.db.get_value("Account", {"company": COMPANY, "root_type": "Expense", "is_group": 1})
+	return (
+		frappe.get_doc(
+			{
+				"doctype": "Account",
+				"account_name": account_name,
+				"company": COMPANY,
+				"parent_account": parent,
+				"account_type": "Expense Account",
+			}
+		)
+		.insert()
+		.name
+	)
+
+
+def set_wage_account():
+	component = frappe.get_doc("Salary Component", "Piece Rate Pay")
+	if not any(row.company == COMPANY for row in component.accounts):
+		component.append(
+			"accounts", {"company": COMPANY, "account": get_expense_account("Test Casual Wages")}
+		)
+		component.save()
+
+
 def make_period(**values):
 	period = {
 		"doctype": "Work Payment Period",
@@ -75,6 +105,7 @@ def make_period(**values):
 class TestWorkPaymentPeriod(IntegrationTestCase):
 	def setUp(self):
 		make_block()
+		set_wage_account()
 
 	def test_collects_harvest_and_work_and_creates_additional_salary(self):
 		picker = make_employee("Payroll")
@@ -141,3 +172,40 @@ class TestWorkPaymentPeriod(IntegrationTestCase):
 		make_period(from_date="2026-09-01", to_date="2026-09-15").submit()
 		with self.assertRaises(frappe.ValidationError):
 			make_period(from_date="2026-09-10", to_date="2026-09-20")
+
+	def test_labour_cost_is_posted_to_block_activity_and_crop(self):
+		picker = make_employee("Allocation")
+		assign_salary_structure(picker)
+		make_rate(400, rate_for="Harvest UOM", harvest_uom="Debe", effective_from="2026-07-01")
+		approve(make_harvest([{"employee": picker, "quantity": 5}], harvest_date="2026-07-10"))
+		settings = frappe.get_single("Agrims Settings")
+		settings.set("employer_contributions", [])
+		settings.append(
+			"employer_contributions",
+			{"company": COMPANY, "account": get_expense_account("Test Employer NSSF"), "rate": 10},
+		)
+		settings.save()
+
+		period = make_period(from_date="2026-07-01", to_date="2026-07-31")
+		period.get_employees()
+		[allocation] = period.allocations
+		self.assertEqual(
+			(allocation.block, allocation.crop, allocation.amount), ("TB-01", "Test Coffee", 2000)
+		)
+		period.submit()
+
+		lines = frappe.get_all(
+			"Journal Entry Account",
+			filters={"parent": period.journal_entry},
+			fields=["account", "block", "estate", "crop", "debit", "credit"],
+		)
+		debits = {
+			(line.account.startswith("Test Employer"), line.block, line.crop): line.debit
+			for line in lines
+			if line.debit
+		}
+		self.assertEqual(debits, {(False, "TB-01", "Test Coffee"): 2000, (True, "TB-01", "Test Coffee"): 200})
+		self.assertEqual(sum(line.credit for line in lines), 2200)
+
+		period.cancel()
+		self.assertEqual(frappe.db.get_value("Journal Entry", period.journal_entry, "docstatus"), 2)
