@@ -1,0 +1,10 @@
+{
+  "name": "Agrims Field Capture",
+  "short_name": "Field Capture",
+  "start_url": "/field-capture",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f7d32",
+  "icons": [{ "src": "/assets/agrims/images/agrims.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

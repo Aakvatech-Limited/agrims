@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2f7d32" />
+    <link rel="icon" href="/assets/agrims/images/agrims.svg" />
+    <link rel="manifest" href="/assets/agrims/field-capture.webmanifest" />
+    <title>Field Capture</title>
+    <script type="module" crossorigin src="/assets/agrims/frontend/assets/index-Dw8wyHiV.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/agrims/frontend/assets/index-06MPYCfe.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+          <script>
+              {% for key in boot %}
+              window["{{ key }}"] = {{ boot[key] | tojson }};
+              {% endfor %}
+          </script>
+          </body>
+
+</html>

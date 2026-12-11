@@ -11,6 +11,13 @@
    "type": "Link"
   },
   {
+   "icon": "smartphone",
+   "label": "Field Capture",
+   "link_type": "URL",
+   "url": "/field-capture",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "clipboard-list",
    "indent": 1,
@@ -190,7 +197,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-11 21:00:00.000000",
+ "modified": "2026-12-11 22:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
