@@ -14,8 +14,8 @@
    "icon": "smartphone",
    "label": "Field Capture",
    "link_type": "URL",
-   "url": "/field-capture",
-   "type": "Link"
+   "type": "Link",
+   "url": "/field-capture"
   },
   {
    "collapsible": 1,
@@ -195,9 +195,16 @@
    "link_to": "Work Rate",
    "link_type": "DocType",
    "type": "Link"
+  },
+  {
+   "child": 1,
+   "label": "Agrims Settings",
+   "link_to": "Agrims Settings",
+   "link_type": "DocType",
+   "type": "Link"
   }
  ],
- "modified": "2026-12-11 22:00:00.000000",
+ "modified": "2026-12-11 23:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
