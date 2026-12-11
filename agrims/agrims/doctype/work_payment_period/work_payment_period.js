@@ -1,4 +1,8 @@
 frappe.ui.form.on("Work Payment Period", {
+	onload(frm) {
+		// Amend copies the cancelled journal entry link; this amendment posts its own.
+		if (frm.is_new() && frm.doc.amended_from) frm.set_value("journal_entry", null);
+	},
 	setup(frm) {
 		frm.set_query("estate", () => ({ filters: { company: frm.doc.company } }));
 		frm.set_query("salary_component", () => ({ filters: { type: "Earning" } }));
