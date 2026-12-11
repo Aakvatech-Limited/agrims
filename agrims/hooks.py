@@ -172,6 +172,8 @@ add_to_apps_screen = [
 # Scheduled Tasks
 # ---------------
 
+scheduler_events = {"daily": ["agrims.agrims.doctype.block.block.mature_blocks"]}
+
 # scheduler_events = {
 # 	"all": [
 # 		"agrims.tasks.all"
