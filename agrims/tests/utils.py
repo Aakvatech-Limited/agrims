@@ -48,3 +48,17 @@ def make_employee(first_name: str) -> str:
 		.insert()
 		.name
 	)
+
+
+def make_produce_stage(stage_name: str) -> str:
+	if not frappe.db.exists("Produce Stage", stage_name):
+		frappe.get_doc({"doctype": "Produce Stage", "stage_name": stage_name}).insert()
+	return stage_name
+
+
+def make_staged_crop(crop_name: str, stages: tuple, start_month: int = 1) -> frappe._dict:
+	"""Return a crop with produce stages and a crop year start month."""
+	crop = frappe.get_doc("Crop", make_crop(crop_name))
+	crop.crop_year_start_month = start_month
+	crop.set("produce_stages", [{"produce_stage": make_produce_stage(stage)} for stage in stages])
+	return crop.save()
