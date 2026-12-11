@@ -17,6 +17,9 @@
   "section_employees",
   "employees",
   "total_amount",
+  "section_allocation",
+  "allocations",
+  "journal_entry",
   "approved_by",
   "amended_from"
  ],
@@ -90,6 +93,27 @@
    "read_only": 1
   },
   {
+   "collapsible": 1,
+   "fieldname": "section_allocation",
+   "fieldtype": "Section Break",
+   "label": "Cost Allocation"
+  },
+  {
+   "fieldname": "allocations",
+   "fieldtype": "Table",
+   "label": "Allocations",
+   "options": "Work Payment Allocation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
    "fieldname": "approved_by",
    "fieldtype": "Link",
    "label": "Approved By",
@@ -110,7 +134,7 @@
  "is_submittable": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-11 21:00:00.000000",
+ "modified": "2026-12-11 23:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Work Payment Period",
