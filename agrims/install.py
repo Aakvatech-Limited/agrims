@@ -13,6 +13,10 @@ ACCOUNTING_DIMENSIONS = ("Estate", "Field", "Block", "Field Activity", "Crop")
 INVENTORY_DIMENSIONS = ("Estate", "Field")
 SALARY_COMPONENTS = {"Piece Rate Pay": "PRP"}
 APPROVAL_DOCTYPES = ("Field Work Entry", "Harvest Entry")
+PROCUREMENT_APPROVERS = {
+	"Material Request": ("Crops User", "Crops Manager"),
+	"Purchase Order": ("Purchase User", "Purchase Manager"),
+}
 
 
 def after_install():
@@ -33,6 +37,8 @@ def setup():
 	create_inventory_dimensions()
 	for doctype in APPROVAL_DOCTYPES:
 		create_approval_workflow(doctype)
+	for doctype, (clerk, manager) in PROCUREMENT_APPROVERS.items():
+		create_approval_workflow(doctype, clerk, manager, manager)
 	create_custom_fields.execute()
 	create_property_setters.execute()
 
@@ -73,6 +79,24 @@ def create_accounting_dimensions():
 		if not frappe.db.exists("Accounting Dimension", {"document_type": doctype}):
 			frappe.get_doc({"doctype": "Accounting Dimension", "document_type": doctype}).insert()
 		add_missing_dimension_fields(frappe.get_doc("Accounting Dimension", {"document_type": doctype}))
+	add_budget_against_options()
+
+
+def add_budget_against_options():
+	"""Let budgets be set against each agrims dimension.
+
+	ERPNext adds the option only while it creates the dimension's fields, so a retried dimension misses it.
+	"""
+	name = "Budget-budget_against-options"
+	if not frappe.db.exists("Property Setter", name):
+		return
+	setter = frappe.get_doc("Property Setter", name)
+	options = setter.value.split("\n")
+	missing = [doctype for doctype in ACCOUNTING_DIMENSIONS if doctype not in options]
+	if missing:
+		setter.value = "\n".join(options + missing)
+		setter.save()
+		frappe.clear_cache(doctype="Budget")
 
 
 def add_missing_dimension_fields(dimension):
@@ -99,9 +123,19 @@ def create_inventory_dimensions():
 			).insert()
 
 
-def create_approval_workflow(doctype: str):
-	"""Clerk submits, manager approves or rejects; an amended entry needs the senior manager."""
-	if frappe.db.exists("Workflow", f"{doctype} Approval"):
+def create_approval_workflow(
+	doctype: str,
+	clerk: str = "Crops User",
+	manager: str = "Crops Manager",
+	senior: str = "Crops Senior Manager",
+):
+	"""Clerk submits, manager approves or rejects; an amended entry needs the senior manager.
+
+	Skipped when the doctype already has an active workflow, so a site's own workflow stays.
+	"""
+	if frappe.db.exists("Workflow", f"{doctype} Approval") or frappe.db.exists(
+		"Workflow", {"document_type": doctype, "is_active": 1}
+	):
 		return
 	for state, style in (
 		("Draft", ""),
@@ -125,23 +159,19 @@ def create_approval_workflow(doctype: str):
 			"is_active": 1,
 			"send_email_alert": 0,
 			"states": [
-				{"state": "Draft", "doc_status": "0", "allow_edit": "Crops User"},
-				{"state": "Pending Approval", "doc_status": "0", "allow_edit": "Crops Manager"},
-				{"state": "Rejected", "doc_status": "0", "allow_edit": "Crops User"},
-				{"state": "Approved", "doc_status": "1", "allow_edit": "Crops Manager"},
-				{"state": "Cancelled", "doc_status": "2", "allow_edit": "Crops Manager"},
+				{"state": "Draft", "doc_status": "0", "allow_edit": clerk},
+				{"state": "Pending Approval", "doc_status": "0", "allow_edit": manager},
+				{"state": "Rejected", "doc_status": "0", "allow_edit": clerk},
+				{"state": "Approved", "doc_status": "1", "allow_edit": manager},
+				{"state": "Cancelled", "doc_status": "2", "allow_edit": manager},
 			],
 			"transitions": [
-				transition("Draft", "Submit for Approval", "Pending Approval", "Crops User"),
-				transition("Rejected", "Submit for Approval", "Pending Approval", "Crops User"),
-				transition(
-					"Pending Approval", "Approve", "Approved", "Crops Manager", "not doc.amended_from"
-				),
-				transition(
-					"Pending Approval", "Approve", "Approved", "Crops Senior Manager", "doc.amended_from"
-				),
-				transition("Pending Approval", "Reject", "Rejected", "Crops Manager"),
-				transition("Approved", "Cancel", "Cancelled", "Crops Manager"),
+				transition("Draft", "Submit for Approval", "Pending Approval", clerk),
+				transition("Rejected", "Submit for Approval", "Pending Approval", clerk),
+				transition("Pending Approval", "Approve", "Approved", manager, "not doc.amended_from"),
+				transition("Pending Approval", "Approve", "Approved", senior, "doc.amended_from"),
+				transition("Pending Approval", "Reject", "Rejected", manager),
+				transition("Approved", "Cancel", "Cancelled", manager),
 			],
 		}
 	).insert()
