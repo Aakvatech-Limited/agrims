@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -284,12 +284,12 @@ doctype_list_js = {
 	"Property Setter": "patches/property_setter.js",
 }
 
-after_install = [
-	"agrims.patches.create_custom_fields.execute",
-	"agrims.patches.create_property_setters.execute",
-]
+after_install = "agrims.install.after_install"
 
-after_migrate = [
-	"agrims.patches.create_custom_fields.execute",
-	"agrims.patches.create_property_setters.execute",
-]
+after_migrate = "agrims.install.after_migrate"
+
+doc_events = {
+	"*": {
+		"validate": "agrims.dimensions.set_estate_and_field_from_block",
+	},
+}
