@@ -75,6 +75,13 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Processing Entry",
+   "link_to": "Processing Entry",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "chart-column",
    "indent": 1,
@@ -107,6 +114,20 @@
    "child": 1,
    "label": "Harvest UOM Reconciliation",
    "link_to": "Harvest UOM Reconciliation",
+   "link_type": "Report",
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "label": "Cost per Hectare",
+   "link_to": "Cost per Hectare",
+   "link_type": "Report",
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "label": "Cost per Kg",
+   "link_to": "Cost per Kg",
    "link_type": "Report",
    "type": "Link"
   },
@@ -175,6 +196,13 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "label": "Produce Stage",
+   "link_to": "Produce Stage",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
    "collapsible": 1,
    "icon": "settings",
    "indent": 1,
@@ -204,7 +232,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-11 23:00:00.000000",
+ "modified": "2026-12-12 09:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
