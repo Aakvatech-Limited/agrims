@@ -133,9 +133,14 @@ class AgrimsDashboard:
 			return False
 		if doctype != "GL Entry":
 			return True
-		# Ledger figures come from a query builder query, which skips User Permissions.
-		allowed = get_user_permissions().get("Company")
-		return not allowed or self.filters.company in {permission.get("doc") for permission in allowed}
+		# Ledger figures come from a query builder query, which skips User Permissions:
+		# each restricted dimension must be filtered to a permitted value.
+		permissions = get_user_permissions()
+		for field, link_doctype in (("company", "Company"), ("estate", "Estate"), ("crop", "Crop")):
+			allowed = {permission.get("doc") for permission in permissions.get(link_doctype, [])}
+			if allowed and self.filters.get(field) not in allowed:
+				return False
+		return True
 
 	def get_filters(self, doctype: str) -> dict:
 		filters = {"company": self.filters.company}

@@ -59,6 +59,13 @@ class TestDashboard(IntegrationTestCase):
 		self.assertNotIn("total_cost", cards)
 		self.assertIn("immature_area", cards)
 
+	def test_cost_cards_need_a_permitted_estate_filter(self):
+		one_estate = {"Estate": [{"doc": "Test Estate"}]}
+		with patch("agrims.dashboard.get_user_permissions", return_value=one_estate):
+			self.assertNotIn("total_cost", get_cards("Finance"))
+			self.assertNotIn("total_cost", get_cards("Finance", estate="Other Estate"))
+			self.assertIn("total_cost", get_cards("Finance", estate="Test Estate"))
+
 	def test_unknown_dashboard_is_rejected(self):
 		with self.assertRaises(frappe.ValidationError):
 			get_dashboard("Unknown", FILTERS)
