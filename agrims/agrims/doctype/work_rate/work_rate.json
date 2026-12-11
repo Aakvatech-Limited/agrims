@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "autoname": "AGR-WR-.YYYY.-.#####",
+ "creation": "2026-12-11 12:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "rate_for",
+  "field_activity",
+  "harvest_uom",
+  "crop",
+  "column_break_1",
+  "rate",
+  "effective_from",
+  "approved_by",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Field Activity",
+   "fieldname": "rate_for",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Rate For",
+   "options": "Field Activity\nHarvest UOM",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.rate_for==\"Field Activity\"",
+   "fieldname": "field_activity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Field Activity",
+   "mandatory_depends_on": "eval:doc.rate_for==\"Field Activity\"",
+   "options": "Field Activity"
+  },
+  {
+   "depends_on": "eval:doc.rate_for==\"Harvest UOM\"",
+   "fieldname": "harvest_uom",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Harvest UOM",
+   "mandatory_depends_on": "eval:doc.rate_for==\"Harvest UOM\"",
+   "options": "UOM"
+  },
+  {
+   "description": "Leave empty to use this rate for every crop.",
+   "fieldname": "crop",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Crop",
+   "options": "Crop"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate",
+   "non_negative": 1,
+   "options": "Company:company:default_currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Work Rate",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-11 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Agrims",
+ "name": "Work Rate",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Crops Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Crops User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

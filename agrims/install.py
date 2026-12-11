@@ -8,6 +8,7 @@ from agrims.patches import create_custom_fields, create_property_setters
 
 ROLES = ("Crops Manager", "Crops User")
 HARVEST_UOMS = ("Debe",)
+EMPLOYMENT_TYPES = ("Permanent", "Casual", "Piece-rate")
 ACCOUNTING_DIMENSIONS = ("Estate", "Field", "Block")
 INVENTORY_DIMENSIONS = ("Estate", "Field")
 
@@ -24,6 +25,7 @@ def setup():
 	"""Create the records agrims needs on every site. Safe to run again."""
 	create_roles()
 	create_harvest_uoms()
+	create_employment_types()
 	create_accounting_dimensions()
 	create_inventory_dimensions()
 	create_custom_fields.execute()
@@ -40,6 +42,12 @@ def create_harvest_uoms():
 	for uom in HARVEST_UOMS:
 		if not frappe.db.exists("UOM", uom):
 			frappe.get_doc({"doctype": "UOM", "uom_name": uom}).insert()
+
+
+def create_employment_types():
+	for employment_type in EMPLOYMENT_TYPES:
+		if not frappe.db.exists("Employment Type", employment_type):
+			frappe.get_doc({"doctype": "Employment Type", "employee_type_name": employment_type}).insert()
 
 
 def create_accounting_dimensions():
