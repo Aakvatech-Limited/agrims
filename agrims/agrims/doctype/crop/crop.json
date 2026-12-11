@@ -13,6 +13,8 @@
   "column_break_1",
   "immature_period_months",
   "disabled",
+  "section_produce",
+  "produce_types",
   "section_description",
   "description"
  ],
@@ -57,6 +59,18 @@
    "label": "Disabled"
   },
   {
+   "description": "For example Cherry and Mbuni for coffee. Leave empty when a crop has one produce.",
+   "fieldname": "section_produce",
+   "fieldtype": "Section Break",
+   "label": "Produce Types"
+  },
+  {
+   "fieldname": "produce_types",
+   "fieldtype": "Table",
+   "label": "Produce Types",
+   "options": "Crop Produce Type"
+  },
+  {
    "fieldname": "section_description",
    "fieldtype": "Section Break"
   },
@@ -68,7 +82,7 @@
  ],
  "istable": 0,
  "links": [],
- "modified": "2026-12-11 12:00:00.000000",
+ "modified": "2026-12-11 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Crop",
