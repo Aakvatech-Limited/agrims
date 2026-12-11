@@ -1,6 +1,7 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from agrims.agrims.doctype.field_work_plan.test_field_work_plan import make_activity
 from agrims.agrims.report.cost_per_kg.cost_per_kg import CropYearCost
 from agrims.agrims.report.cost_per_kg.test_cost_per_kg import make_cocoa_year, post_cost
 from agrims.costing import get_expenses
@@ -62,7 +63,13 @@ class TestImmatureCostCapitalisation(IntegrationTestCase):
 	def setUp(self):
 		make_cocoa_year()
 		make_block("TB-YOUNG", crop="Test Cocoa", status="Immature", area_hectares=1)
-		post_cost(400, crop="Test Cocoa", block="TB-YOUNG", estate="Test Estate")
+		post_cost(
+			400,
+			crop="Test Cocoa",
+			block="TB-YOUNG",
+			estate="Test Estate",
+			field_activity=make_activity("Holing"),
+		)
 
 	def test_immature_cost_is_left_out_of_cost_per_kg(self):
 		filters = frappe._dict(company=COMPANY, crop="Test Cocoa", crop_year="2027-2028")
@@ -79,10 +86,12 @@ class TestImmatureCostCapitalisation(IntegrationTestCase):
 		debit = frappe.db.get_value(
 			"GL Entry",
 			{"voucher_no": document.journal_entry, "account": get_asset_account(), "is_cancelled": 0},
-			["debit", "block"],
+			["debit", "block", "field_activity"],
 			as_dict=True,
 		)
-		self.assertEqual((debit.debit, debit.block), (document.total_amount, "TB-YOUNG"))
+		self.assertEqual(
+			(debit.debit, debit.block, debit.field_activity), (document.total_amount, "TB-YOUNG", "Holing")
+		)
 		document.cancel()
 		self.assertEqual(frappe.db.get_value("Journal Entry", document.journal_entry, "docstatus"), 2)
 
