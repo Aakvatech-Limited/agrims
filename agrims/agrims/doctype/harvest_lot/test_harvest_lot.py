@@ -5,7 +5,17 @@ from agrims.agrims.doctype.harvest_entry.test_harvest_entry import make_harvest
 from agrims.tests.test_procurement import get_warehouse, make_stock_item
 from agrims.tests.utils import make_block, make_crop, make_employee
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "UOM", "User", "Warehouse", "Item", "Stock Entry"]
+IGNORE_TEST_RECORD_DEPENDENCIES = [
+	"Company",
+	"Employee",
+	"UOM",
+	"User",
+	"Warehouse",
+	"Item",
+	"Stock Entry",
+	"Quality Inspection",
+	"Quality Inspection Template",
+]
 
 
 def make_stock_crop(crop_name: str = "Test Stock Coffee") -> str:
@@ -90,3 +100,26 @@ class TestHarvestLot(IntegrationTestCase):
 		).insert()
 		with self.assertRaises(frappe.ValidationError):
 			make_lot([draft]).insert()
+
+	def test_quality_inspection_of_lot(self):
+		day = {"harvest_date": "2026-12-15"}
+		lot = make_lot([submit_harvest("Cherry", 2, **day)], lot_date="2026-12-15")
+		lot.append("samples", {"kg": 2, "purpose": "Quality Inspection"})
+		lot.insert().submit()
+		name = lot.make_quality_inspection()
+		self.assertEqual(lot.make_quality_inspection(), name)
+		inspection = frappe.get_doc("Quality Inspection", name)
+		self.assertEqual((inspection.reference_name, inspection.sample_size), (lot.stock_entry, 2))
+		inspection.submit()
+		lot.reload()
+		self.assertEqual((lot.quality_inspection, lot.quality_status), (name, "Accepted"))
+		lot.cancel()
+		inspection.reload().cancel()
+		self.assertEqual(frappe.db.get_value("Stock Entry", lot.stock_entry, "docstatus"), 2)
+
+	def test_quality_inspection_needs_submitted_lot(self):
+		lot = make_lot(
+			[submit_harvest("Cherry", 1, harvest_date="2026-12-16")], lot_date="2026-12-16"
+		).insert()
+		with self.assertRaises(frappe.ValidationError):
+			lot.make_quality_inspection()
