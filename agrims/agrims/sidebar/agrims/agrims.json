@@ -62,6 +62,13 @@
   },
   {
    "child": 1,
+   "label": "Harvest Lot",
+   "link_to": "Harvest Lot",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "child": 1,
    "label": "Pest Scouting",
    "link_to": "Pest Scouting",
    "link_type": "DocType",
@@ -288,7 +295,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-12 14:00:00.000000",
+ "modified": "2026-12-18 12:00:00.000000",
  "module": "Agrims",
  "name": "Agrims",
  "standard": 1,
