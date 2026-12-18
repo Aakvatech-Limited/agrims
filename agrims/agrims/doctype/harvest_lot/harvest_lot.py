@@ -107,3 +107,40 @@ class HarvestLot(Document):
 		taken = {name for name, _lot in self.get_entries_in_other_lots(names)}
 		self.set("entries", [{"harvest_entry": name} for name in names if name not in taken])
 		self.set_entry_totals()
+
+	@frappe.whitelist(methods=["POST"])
+	def make_quality_inspection(self) -> str:
+		"""Draft a Quality Inspection of the lot's stock receipt, with the produce type's template."""
+		self.check_permission("write")
+		frappe.has_permission("Quality Inspection", "create", throw=True)
+		if self.docstatus != 1 or not self.stock_entry:
+			frappe.throw(_("Submit the Harvest Lot before its quality inspection."))
+		if self.quality_inspection:
+			frappe.throw(
+				_("Harvest Lot {0} already has Quality Inspection {1}.").format(
+					self.name, self.quality_inspection
+				)
+			)
+		draft = frappe.db.get_value(
+			"Quality Inspection",
+			{"reference_type": "Stock Entry", "reference_name": self.stock_entry, "docstatus": 0},
+		)
+		if draft:
+			return draft
+		rule = self.validate_stock_rule()
+		sample_kg = sum(flt(row.kg) for row in self.samples if row.purpose == "Quality Inspection")
+		inspection = frappe.get_doc(
+			{
+				"doctype": "Quality Inspection",
+				"inspection_type": "Incoming",
+				"reference_type": "Stock Entry",
+				"reference_name": self.stock_entry,
+				"item_code": rule.item,
+				"sample_size": sample_kg or 1,
+				"inspected_by": frappe.session.user,
+				"quality_inspection_template": rule.quality_inspection_template,
+				"remarks": f"{_('Harvest Lot')} {self.name}",
+			}
+		)
+		inspection.get_item_specification_details()
+		return inspection.insert().name
