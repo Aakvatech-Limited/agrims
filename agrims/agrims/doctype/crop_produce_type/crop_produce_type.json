@@ -6,7 +6,11 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "produce_type"
+  "produce_type",
+  "receive_into_stock_on",
+  "column_break_1",
+  "item",
+  "warehouse"
  ],
  "fields": [
   {
@@ -15,11 +19,42 @@
    "in_list_view": 1,
    "label": "Produce Type",
    "reqd": 1
+  },
+  {
+   "default": "None",
+   "fieldname": "receive_into_stock_on",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Receive into Stock On",
+   "options": "None\nHarvest Entry\nHarvest Lot",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.receive_into_stock_on != 'None'",
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "mandatory_depends_on": "eval:doc.receive_into_stock_on != 'None'",
+   "options": "Item"
+  },
+  {
+   "depends_on": "eval:doc.receive_into_stock_on != 'None'",
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Warehouse",
+   "mandatory_depends_on": "eval:doc.receive_into_stock_on != 'None'",
+   "options": "Warehouse"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2026-12-11 19:00:00.000000",
+ "modified": "2026-12-18 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Crop Produce Type",

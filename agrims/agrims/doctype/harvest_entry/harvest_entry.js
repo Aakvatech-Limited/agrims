@@ -1,4 +1,8 @@
 frappe.ui.form.on("Harvest Entry", {
+	onload(frm) {
+		// Amend copies the cancelled stock entry link; this amendment posts its own.
+		if (frm.is_new() && frm.doc.amended_from) frm.set_value("stock_entry", null);
+	},
 	setup(frm) {
 		frm.set_query("employee", "workers", () => ({ filters: { status: "Active" } }));
 	},

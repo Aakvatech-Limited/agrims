@@ -5,7 +5,7 @@ from frappe.utils import getdate
 from agrims.tests.utils import make_crop, make_staged_crop
 
 # Debe is created by agrims setup; ERPNext UOM test records would pull in test companies.
-IGNORE_TEST_RECORD_DEPENDENCIES = ["UOM", "Company"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["UOM", "Company", "Item", "Warehouse"]
 
 
 class TestCrop(IntegrationTestCase):

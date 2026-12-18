@@ -10,12 +10,23 @@ class Crop(Document):
 	def validate(self):
 		if not 1 <= (self.crop_year_start_month or 1) <= 12:
 			frappe.throw(_("Crop Year Start Month must be between 1 and 12."))
-		for stages in (self.get_produce_stages(), self.get_nursery_stages()):
+		for stages in (self.get_produce_types(), self.get_produce_stages(), self.get_nursery_stages()):
 			if len(stages) != len(set(stages)):
-				frappe.throw(_("Each stage can appear only once."))
+				frappe.throw(_("Each produce type and stage can appear only once."))
+		for row in self.produce_types:
+			if row.receive_into_stock_on != "None" and not (row.item and row.warehouse):
+				frappe.throw(
+					_("Row {0}: set the Item and Warehouse to receive {1} into stock.").format(
+						row.idx, row.produce_type
+					)
+				)
 
 	def get_produce_types(self) -> list[str]:
 		return [row.produce_type for row in self.produce_types]
+
+	def get_produce_type(self, produce_type: str | None):
+		"""The Produce Types row of a produce type, or None."""
+		return next((row for row in self.produce_types if row.produce_type == produce_type), None)
 
 	def get_produce_stages(self) -> list[str]:
 		return [row.produce_stage for row in self.produce_stages]
