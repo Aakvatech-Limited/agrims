@@ -4,7 +4,7 @@ from frappe.tests import IntegrationTestCase
 
 from agrims.tests.utils import make_block, make_crop, make_employee
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "UOM", "User"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "UOM", "User", "Stock Entry"]
 
 
 def make_harvest(workers: list[dict], **values):
