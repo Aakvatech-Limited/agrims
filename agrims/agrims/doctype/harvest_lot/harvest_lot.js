@@ -14,6 +14,13 @@ frappe.ui.form.on("Harvest Lot", {
 				frm.call("set_harvest_entries").then(() => frm.refresh_fields());
 			});
 		}
+		if (frm.doc.docstatus === 1 && !frm.doc.quality_inspection) {
+			frm.add_custom_button(__("Quality Inspection"), () => {
+				frm.call("make_quality_inspection").then((r) =>
+					frappe.set_route("Form", "Quality Inspection", r.message)
+				);
+			});
+		}
 	},
 	crop(frm) {
 		frm.trigger("set_produce_types");
