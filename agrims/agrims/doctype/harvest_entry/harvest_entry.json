@@ -32,6 +32,7 @@
   "section_approval",
   "workflow_state",
   "approved_by",
+  "stock_entry",
   "client_id",
   "latitude",
   "longitude",
@@ -214,6 +215,14 @@
    "read_only": 1
   },
   {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
    "description": "Set by the offline capture page so a resent change is not saved twice.",
    "fieldname": "client_id",
    "fieldtype": "Data",
@@ -252,7 +261,7 @@
  "is_submittable": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-11 22:00:00.000000",
+ "modified": "2026-12-18 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Agrims",
  "name": "Harvest Entry",
