@@ -302,4 +302,8 @@ doc_events = {
 	"Item": {
 		"validate": "agrims.item.validate_agrochemical",
 	},
+	"Quality Inspection": {
+		"on_submit": "agrims.quality_inspection.update_harvest_lot",
+		"on_cancel": "agrims.quality_inspection.update_harvest_lot",
+	},
 }
