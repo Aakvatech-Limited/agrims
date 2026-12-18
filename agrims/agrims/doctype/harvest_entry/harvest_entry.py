@@ -4,6 +4,7 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 from agrims.dimensions import set_estate_and_field_from_block
+from agrims.harvest_stock import cancel_harvest_receipt, get_stock_rule, make_harvest_receipt
 
 
 class HarvestEntry(Document):
@@ -17,6 +18,12 @@ class HarvestEntry(Document):
 
 	def on_submit(self):
 		self.db_set("approved_by", frappe.session.user)
+		rule = get_stock_rule(self.crop, self.produce_type)
+		if rule and rule.receive_into_stock_on == "Harvest Entry":
+			self.db_set("stock_entry", make_harvest_receipt(self, rule))
+
+	def on_cancel(self):
+		cancel_harvest_receipt(self)
 
 	def validate_produce_type(self):
 		produce_types = frappe.get_cached_doc("Crop", self.crop).get_produce_types()
